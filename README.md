@@ -1,64 +1,84 @@
-# PineEye Thermal imaging solution for the PinePhone
- Thermal imaging board aimed to be used with the PinePhone. It uses the Panasonic AMG8833 sensor.   
+# PineEye Thermal Imaging for PinePhone
 
-![alt tag](/pictures/1.png)
+Thermal imaging board aimed to be used with the PinePhone. It uses the Panasonic AMG8833 sensor.
 
-Sensor is attached to the pogo pin expansion port on the back of the PinePhone and to the I2C port exposed here.  It is numbered as i2c-3 in multiple operating systems.
-To expose the pogo pins I use my other design which is the flex PCB shown in the pictures.   
+![PineEye Hardware](/pictures/1.png)
 
-<a href="https://github.com/jnavarro7/pinephone_flex_breakout_board" title="PinePhoone flex breakout board">PinePhone flex breakout board</a>
+## Overview
 
-## The address of the AMG8833 can be setup using resistors R1 and R2:
-* Pullup   - 0x69
-* Pulldown - 0x68
+Sensor is attached to the Pogo Pin expansion port on the back of the PinePhone and to the I²C port exposed here. It is numbered as **i2c-3** in multiple operating systems. To expose the Pogo pins, use my other design - the flex PCB shown in the pictures.
 
-![alt tag](/pictures/2.png)
+[![PinePhone Flex Breakout Board](https://github.com/jnavarro7/pinephone_flex_breakout_board/blob/main/.github/contributors.svg)](https://github.com/jnavarro7/pinephone_flex_breakout_board)
 
-## Initial tests
-For the initial tests we use i2c-tools 
-To install in Mobian:
+## I²C Address Configuration
 
-    sudo apt-get update && sudo apt-get install i2c-tools -y
+The address of the AMG8833 can be setup using resistors R1 and R2:
 
-To install in Manjaro:
+| Pullup  | Address Value | Description |
+|---------|---------------|-------------|
+| Pullup  | 0x69 | Default I²C address |
+| Pulldown | 0x68 | Write register location |
 
-    sudo pacman -Syu && sudo pacman -S i2c-tools
+![Amg8833 Sensor](/pictures/2.png)
 
-To check for I2C ports available:
+## Initial Tests
 
-    i2cdetect -l 
+For initial tests, use `i2c-tools` to communicate with the thermal sensor.
 
-To check for devices in an specific port in this case in port i2c-3 which is the one exposed on the back of the Pinephone:
+### Install in Mobian (Debian-based):
+```bash
+sudo apt-get update && sudo apt-get install i2c-tools -y
+```
 
-    i2cdetect -y 3
+### Install in Manjaro (Arch-based):
+```bash
+sudo pacman -Syu && sudo pacman -S i2c-tools
+```
 
-To read a register on the sensor we use i2cget then give the port number "3" then the address of the sensor "0x68" and last the register we want to read in this case "0x80" which gives you a value that represents the temperature read by one of the pixels in the sensor:
+### Check for I²C ports available:
+```bash
+i2cdetect -l
+```
 
-    i2cget 3 0x68 0x80
+### Check for devices in specific port (i2c-3):
+```bash
+i2cdetect -y 3
+```
 
-![alt tag](/pictures/3.png)
+### Read a register from the sensor:
+```bash
+# Port number "3", address 0x68, register 0x80
+i2cget 3 0x68 0x80
+```
 
-![alt tag](/pictures/5.png)
-
-![alt tag](/pictures/4.png)
-
+![Test Results](/pictures/3.png)
+![Sensor Diagram](/pictures/4.png)
+![Hardware Layout](/pictures/5.png)
 
 ## Drivers
 
-Tests drivers I have been creating to test the system will be located here <a href="https://github.com/jnavarro7/pineeye_pinephone_drivers" title="Drivers repo">Drivers repo</a>
+Tests and drivers created to test the system will be located in [the PineEye drivers repository](https://github.com/jnavarro7/pineeye_pinephone_drivers).
 
+## EDA Tools
 
-## Design
+The design was created using [DipTrace](https://diptrace.com).
 
-The design was created using <a href="https://diptrace.com" title="DipTrace">DipTrace</a>
+![PineEye Thermal](/pictures/1.png)
+![Hardware Testing](/pictures/2.png)
+![Sensor Close-up](/pictures/3.png)
+![Pinout Diagram](/pictures/4.png)
+![Flex Connector](/pictures/5.png)
 
-## Try it for yourself
-You can get the board from OSH Park using this direct link to order the project. 
+## Order from OSH Park
 
-<a href="https://oshpark.com/shared_projects/Z65YHSF2"><img src="https://oshpark.com/packs/media/images/badge-5f4e3bf4bf68f72ff88bd92e0089e9cf.png" alt="Order from OSH Park"></img></a>
+You can order the board from OSH Park using this direct link: [Order from OSH Park](https://oshpark.com/shared_projects/Z65YHSF2)
 
+![OSH Park Badge](https://oshpark.com/packs/media/images/badge-5f4e3bf4bf68f72ff88bd92e0089e9cf.png)
+
+## EDA Tools
+
+- **DipTrace** — Designed and exported using DipTrace open-source EDA suite
 
 ## License
 
-Released under the Creative Commons Attribution 3.0 License
-https://creativecommons.org/licenses/by/3.0/
+Released under the Creative Commons Attribution 3.0 Unported License: https://creativecommons.org/licenses/by/3.0/
